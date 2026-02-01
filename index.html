@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Surprise 💘</title>
+  <style>
+    body {
+      background: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #d10068;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background-color: #444;
+      color: white;
+      position: absolute;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WILL YOU BE MY VALENTINE POOKIE? 💕</h1>
+
+  <button id="yes" onclick="yesClick()">YES</button>
+  <button id="no" onmouseover="moveButton()">SHARRAPPP</button>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    function yesClick() {
+      alert("hihihi 💕");
+      startConfetti();
+    }
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 100);
+      const noBtn = document.getElementById("no");
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // CONFETTI 🎉
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    function startConfetti() {
+      pieces = [];
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          speed: Math.random() * 3 + 2,
+          color: `hsl(${Math.random() * 360}, 100%, 60%)`
+        });
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+      pieces = pieces.filter(p => p.y < canvas.height);
+      if (pieces.length > 0) requestAnimationFrame(updateConfetti);
+    }
+  </script>
+
+</body>
+</html>
